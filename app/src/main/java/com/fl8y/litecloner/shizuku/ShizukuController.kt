@@ -2,6 +2,7 @@ package com.fl8y.litecloner.shizuku
 
 import android.app.Activity
 import android.content.ComponentName
+import android.content.ServiceConnection
 import android.os.IBinder
 import android.widget.Toast
 import rikka.shizuku.Shizuku
@@ -49,7 +50,7 @@ class ShizukuController(
         val args = UserServiceArgs(ComponentName(activity, LiteClonerUserService::class.java))
             .daemon(false).debuggable(true).processNameSuffix("litecloner").version(1).tag("lite-cloner")
 
-        Shizuku.bindUserService(args, object : Shizuku.ServiceConnection {
+        Shizuku.bindUserService(args, object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName, service: IBinder) {
                 Toast.makeText(activity, "Lite Cloner Shizuku service started", Toast.LENGTH_SHORT).show()
                 onStateChanged()

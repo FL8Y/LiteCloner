@@ -3,6 +3,9 @@ plugins {
 }
 
 android {
+    buildFeatures {
+        buildConfig = true
+    }
     namespace = "com.fl8y.litecloner"
     compileSdk = 36
 

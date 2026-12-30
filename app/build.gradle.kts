@@ -18,7 +18,8 @@ android {
     }
 
     buildTypes {
-        release { isMinifyEnabled = false }
+        release { signingConfig = signingConfigs.getByName("debug")
+        isMinifyEnabled = false }
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"

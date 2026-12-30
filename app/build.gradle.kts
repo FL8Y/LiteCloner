@@ -1,9 +1,11 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
 }
 
 android {
+    buildFeatures {
+        buildConfig = true
+    }
     namespace = "com.fl8y.litecloner"
     compileSdk = 36
 
@@ -16,7 +18,8 @@ android {
     }
 
     buildTypes {
-        release { isMinifyEnabled = false }
+        release { signingConfig = signingConfigs.getByName("debug")
+        isMinifyEnabled = false }
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
@@ -32,7 +35,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
+    
 }
 
 dependencies {

@@ -1,5 +1,5 @@
 package com.fl8y.litecloner.shizuku
 
-import rikka.shizuku.Shizuku
+import android.os.Binder
 
-class LiteClonerUserService : Shizuku.UserService()
+class LiteClonerUserService : Binder()

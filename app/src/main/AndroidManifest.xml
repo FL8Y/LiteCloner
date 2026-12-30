@@ -21,6 +21,6 @@
             </intent-filter>
         </activity>
 
-        <service android:name=".shizuku.LiteClonerUserService" android:exported="false" />
+        
     </application>
 </manifest>
